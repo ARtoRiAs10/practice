@@ -1,4 +1,5 @@
 """Comparison sorts. All return a NEW sorted list; inputs are never mutated."""
+
 from __future__ import annotations
 
 from collections.abc import Sequence

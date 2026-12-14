@@ -1,4 +1,5 @@
 """Command-line interface: `dsa sort|search|fib|two-sum ...` (exit codes 0/1/2)."""
+
 from __future__ import annotations
 
 import argparse

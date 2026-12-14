@@ -1,4 +1,5 @@
 """Dynamic programming classics with explicit validation."""
+
 from __future__ import annotations
 
 from collections.abc import Sequence

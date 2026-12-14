@@ -6,16 +6,16 @@ Measures growth ratios: doubling n should ~4x bubble/insertion (O(n²)),
 ~2.2x merge/quick (O(n log n)), ~2x binary search steps are not timed
 directly — latency at 10k vs 1M elements shows the log growth.
 """
+
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import statistics
 import sys
 import time
-
-import os
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -49,7 +49,7 @@ def main() -> int:
         row = {}
         for n in (2_000, 8_000):
             xs = data(n)
-            row[str(n)] = _timeit(lambda: fn(xs))
+            row[str(n)] = _timeit(lambda fn=fn, xs=xs: fn(xs))
         row["growth_4x_n"] = round(row["8000"] / row["2000"], 2) if row["2000"] else None
         sizes[name] = row
     out["sort_ms"] = sizes
@@ -61,10 +61,7 @@ def main() -> int:
     }
 
     n = 200
-    dense = {
-        i: {j: 1.0 + ((i * 7 + j) % 13) for j in range(n) if j != i}
-        for i in range(n)
-    }
+    dense = {i: {j: 1.0 + ((i * 7 + j) % 13) for j in range(n) if j != i} for i in range(n)}
     out["dijkstra_dense_200_ms"] = _timeit(lambda: dijkstra(dense, 0))
     print(json.dumps(out, indent=2))
     if args.json:

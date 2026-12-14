@@ -1,5 +1,6 @@
 """Graph algorithms over adjacency dicts: {node: {neighbour: weight}} (weighted)
 or {node: [neighbours]} (unweighted, weights default 1 via *_weighted variants)."""
+
 from __future__ import annotations
 
 import heapq

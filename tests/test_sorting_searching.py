@@ -11,10 +11,21 @@ def sort_fn(request):
     return SORTS[request.param]
 
 
-@pytest.mark.parametrize("data", [
-    [], [1], [2, 1], [5, 2, 9, 1, 7, 3], [1, 2, 3, 4], [4, 3, 2, 1],
-    [3, 3, 3], [-5, 0, 12, -1, 8], list("banana"), list("dcba"),
-])
+@pytest.mark.parametrize(
+    "data",
+    [
+        [],
+        [1],
+        [2, 1],
+        [5, 2, 9, 1, 7, 3],
+        [1, 2, 3, 4],
+        [4, 3, 2, 1],
+        [3, 3, 3],
+        [-5, 0, 12, -1, 8],
+        list("banana"),
+        list("dcba"),
+    ],
+)
 def test_sort_matches_builtin(sort_fn, data):
     original = list(data)
     assert sort_fn(data) == sorted(original)

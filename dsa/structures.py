@@ -1,4 +1,5 @@
 """Core data structures: Stack, Queue, LinkedList, BinarySearchTree, MinHeap."""
+
 from __future__ import annotations
 
 import heapq

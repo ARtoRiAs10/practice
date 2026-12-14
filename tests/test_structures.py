@@ -12,7 +12,8 @@ def test_stack_lifo_and_empty_errors():
         s.pop()
     with pytest.raises(IndexError):
         s.peek()
-    s.push(1); s.push(2)
+    s.push(1)
+    s.push(2)
     assert s.peek() == 2 and len(s) == 2
     assert [s.pop(), s.pop()] == [2, 1]
 
@@ -21,7 +22,8 @@ def test_queue_fifo_and_empty_errors():
     q = Queue()
     with pytest.raises(IndexError):
         q.dequeue()
-    q.enqueue("a"); q.enqueue("b")
+    q.enqueue("a")
+    q.enqueue("b")
     assert q.peek() == "a"
     assert [q.dequeue(), q.dequeue()] == ["a", "b"]
     assert not q
@@ -30,7 +32,8 @@ def test_queue_fifo_and_empty_errors():
 def test_linked_list_operations():
     ll = LinkedList([1, 2, 3])
     assert ll.to_list() == [1, 2, 3] and len(ll) == 3
-    ll.append(4); ll.prepend(0)
+    ll.append(4)
+    ll.prepend(0)
     assert ll.to_list() == [0, 1, 2, 3, 4]
     assert 3 in ll and 99 not in ll
     assert ll.remove(0) is True and ll.remove(4) is True and ll.remove(99) is False

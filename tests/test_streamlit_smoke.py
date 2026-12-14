@@ -1,4 +1,5 @@
 """Smoke test: the Streamlit playground runs (AppTest)."""
+
 import os
 
 import pytest

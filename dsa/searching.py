@@ -1,4 +1,5 @@
 """Linear and binary search over sequences."""
+
 from __future__ import annotations
 
 from collections.abc import Sequence
