@@ -214,3 +214,54 @@ class MinHeap(Generic[T]):
 
     def __len__(self) -> int:
         return len(self._heap)
+
+
+# ── Linked-list & heap classics ─────────────────────────────────────────────
+
+
+def reverse_linked_list(head: _Node[T] | None) -> _Node[T] | None:
+    prev: _Node[T] | None = None
+    cur = head
+    while cur is not None:
+        nxt = cur.next
+        cur.next = prev
+        prev, cur = cur, nxt
+    return prev
+
+
+def has_cycle(head: _Node[T] | None) -> bool:
+    """Floyd's tortoise-and-hare cycle detection. O(n)/O(1)."""
+    slow = fast = head
+    while fast is not None and fast.next is not None:
+        slow = slow.next  # type: ignore[union-attr]
+        fast = fast.next.next  # type: ignore[union-attr]
+        if slow is fast:
+            return True
+    return False
+
+
+def kth_largest(nums: list[int], k: int) -> int:
+    """k-th largest via a size-k min-heap. O(n log k)."""
+    if k < 1 or k > len(nums):
+        raise ValueError("k must satisfy 1 <= k <= len(nums)")
+    heap: list[int] = []
+    for x in nums:
+        heapq.heappush(heap, x)
+        if len(heap) > k:
+            heapq.heappop(heap)
+    return heap[0]
+
+
+def top_k_frequent(nums: list[int], k: int) -> list[int]:
+    """k most frequent elements (any order among ties at the boundary)."""
+    if k < 1 or k > len(set(nums)):
+        raise ValueError("k must satisfy 1 <= k <= #distinct")
+    from collections import Counter
+
+    counts = Counter(nums)
+    heap: list[tuple[int, int]] = []
+    for value, freq in counts.items():
+        heapq.heappush(heap, (freq, value))
+        if len(heap) > k:
+            heapq.heappop(heap)
+    return [v for _, v in heap]

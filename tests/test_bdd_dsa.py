@@ -100,3 +100,42 @@ def _through_b(ctx):
 @then(parsers.parse("the popped value is {value:d}"))
 def _popped(ctx, value):
     assert ctx["popped"] == value
+
+
+@scenario("dsa.feature", "Classifier recommends segment tree for range queries")
+def test_bdd_classifier():
+    pass
+
+
+@scenario("dsa.feature", "Bubble sort trace ends sorted")
+def test_bdd_trace():
+    pass
+
+
+@given(parsers.parse('the problem text "{text}"'))
+def _problem(ctx, text):
+    ctx["text"] = text
+
+
+@when("I classify the problem")
+def _classify(ctx):
+    from dsa.classifier import classify_by_problem
+
+    ctx["rec"] = classify_by_problem(ctx["text"])
+
+
+@then("the recommendation mentions Segment tree")
+def _seg(ctx):
+    assert "Segment tree" in ctx["rec"].primary
+
+
+@when("I trace bubble sort")
+def _trace(ctx):
+    from dsa.trace import trace_bubble_sort
+
+    ctx["steps"] = list(trace_bubble_sort(ctx["nums"]))
+
+
+@then("the final trace snapshot is sorted")
+def _trace_final(ctx):
+    assert ctx["steps"][-1][1] == sorted(ctx["nums"])

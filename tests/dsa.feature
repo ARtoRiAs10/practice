@@ -22,3 +22,13 @@ Feature: DSA practice library behaviour
     Given a stack with 1 then 2 pushed
     When I pop once
     Then the popped value is 2
+
+  Scenario: Classifier recommends segment tree for range queries
+    Given the problem text "many range sum queries with point updates"
+    When I classify the problem
+    Then the recommendation mentions Segment tree
+
+  Scenario: Bubble sort trace ends sorted
+    Given the numbers 5, 2, 9, 1
+    When I trace bubble sort
+    Then the final trace snapshot is sorted
