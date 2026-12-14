@@ -1,0 +1,99 @@
+# DSA Practice
+
+A production-grade **data structures & algorithms practice library**: typed,
+tested implementations of the classics — sorting, searching, stacks/queues/
+linked lists/BST/heaps, graph traversal & Dijkstra, and dynamic programming —
+plus a CLI and a Streamlit playground. Zero runtime dependencies (stdlib only).
+
+> This repository started as an empty commit (LICENSE only). It was built to
+> production standard per the production-grade-repo skill: 45+ TDD/BDD tests
+> at ~97% coverage, empirical complexity benchmarks, CI/security gates,
+> installable PyPI package, and a free-tier Streamlit deployment.
+> License: **GNU GPL-3.0-or-later**. Audit: [AUDIT.md](AUDIT.md).
+
+## Quick start
+
+```bash
+pip install .            # library + `dsa` CLI (no dependencies)
+dsa sort --algo quick 5,2,9,1,7      # → [1, 2, 5, 7, 9]
+dsa search 7 1,3,5,7,9               # → index=3 (linear=3)
+dsa fib 10                           # → 55
+dsa two-sum 9 2,7,11,15              # → (0, 1)
+
+python -c "from dsa.graphs import dijkstra; print(dijkstra({'A': {'B': 1}}, 'A'))"
+```
+
+Playground (local): `pip install streamlit && streamlit run streamlit_app.py`
+
+## Library map
+
+| Module | Contents | Complexity (headline) |
+|---|---|---|
+| `dsa/sorting.py` | bubble, insertion, merge, quick (median-of-three) | O(n²) / O(n²) / O(n log n) / O(n log n) avg |
+| `dsa/searching.py` | linear, binary search | O(n) / O(log n) |
+| `dsa/structures.py` | Stack, Queue, LinkedList, BinarySearchTree (iterative), MinHeap | amortized O(1) core ops |
+| `dsa/graphs.py` | BFS, DFS (iterative), Dijkstra, shortest path | O(V+E) / O((V+E) log V) |
+| `dsa/dp.py` | fibonacci, 0/1 knapsack, LCS, two-sum | O(n) / O(n·C) / O(n·m) / O(n) |
+| `dsa/cli.py` | `dsa` command-line interface (exit codes 0/1/2) | — |
+
+Every function validates its inputs with clear errors (`ValueError`/
+`TypeError`/`KeyError`/`IndexError`), never mutates caller data, and is
+covered by tests including seeded-random oracle comparisons against
+Python builtins and brute-force references.
+
+## Tests & benchmarks
+
+```bash
+pip install -r requirements-dev.txt
+ruff check . && python -m pytest -q --cov=dsa     # 82 tests, BDD + TDD
+python benchmarks/bench.py                        # empirical complexity
+python -m build && twine check dist/*             # packaging verified
+```
+
+## Benchmark results (empty repo → this build)
+
+Full method/caveats: [BENCHMARKS.md](BENCHMARKS.md) (raw: `benchmarks/after.json`).
+
+| Metric | Before (empty repo) | After | Improvement |
+|---|---|---|---|
+| Algorithms implemented | 0 | **17** (4 sorts, 2 searches, 5 structures, 4 graph, 4 DP — counted in modules) | new |
+| Tests | 0 | **82 passed** (96.7% coverage) | new |
+| Bubble sort growth (4× n) | n/a | **16.4×** (empirical O(n²) ✓) | measured |
+| Quick sort growth (4× n) | n/a | **4.7×** (empirical O(n log n) ✓) | measured |
+| Search in 1M elements | n/a | binary **0.008 ms** vs linear 143 ms | measured |
+| Batch sort 8k: bubble → quick | n/a | 3202 ms → **10.1 ms** | −99.7% (algorithm choice) |
+| Installable package | no | wheel+sdist built, twine-checked, CLI verified from clean venv | new |
+
+## What improved (X improved Y by doing Z)
+
+| X (before: empty repo) | Improved Y (after) | By doing Z |
+|---|---|---|
+| Nothing to run, learn from, or test | Typed library of 17 algorithms/structures with docs + complexity notes | Implementing `dsa/` modules with validation and docstring contracts |
+| No correctness evidence | 82 tests incl. oracle/property-style seeded comparisons + BDD scenarios | TDD per module; brute-force oracles for knapsack/DP; CLI + Streamlit smoke tests |
+| Complexity claims unverifiable | Growth ratios measured (16× quadratic vs ~5× n·log n; binary vs linear at 1M) | `benchmarks/bench.py` with seeded data and repeat timing |
+| No installable artifact | PyPI-ready wheel/sdist, `dsa` console script | setuptools packaging in `pyproject.toml`, clean-venv install + CLI verification |
+| No deployment path | Free Streamlit Cloud playground (+ local Docker-free run) | `streamlit_app.py` over the library, root `requirements.txt` for the cloud builder |
+
+## Deployment
+
+- **Library/CLI:** `pip install .` from a clone, or publish the built
+  artifacts to PyPI (`python -m build && twine upload dist/*` — verified
+  locally with `twine check`).
+- **Playground (free):** [Streamlit Community Cloud](https://share.streamlit.io)
+  → deploy this repo → main file `streamlit_app.py` (the cloud installs the
+  root `requirements.txt`, which contains only Streamlit; the library itself
+  is stdlib-only). No server, database, or keys needed. Details/caveats:
+  [docs/deployment.md](docs/deployment.md).
+
+## Security (OWASP)
+
+Checklist: [docs/owasp-checklist.md](docs/owasp-checklist.md). Summary for a
+pure-Python library/CLI: strict input validation (no eval/shell/network),
+iterative traversals (no recursion-limit crashes on degenerate trees),
+bounded inputs in the playground, zero runtime dependencies (no supply-chain
+surface in the library itself). Reporting: [SECURITY.md](SECURITY.md).
+
+## Docs
+[AUDIT.md](AUDIT.md) · [BENCHMARKS.md](BENCHMARKS.md) · [docs/deployment.md](docs/deployment.md) · [docs/owasp-checklist.md](docs/owasp-checklist.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md)
+
+License: GNU GPL-3.0-or-later (see [LICENSE](LICENSE)).
