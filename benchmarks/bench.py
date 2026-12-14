@@ -63,6 +63,51 @@ def main() -> int:
     n = 200
     dense = {i: {j: 1.0 + ((i * 7 + j) % 13) for j in range(n) if j != i} for i in range(n)}
     out["dijkstra_dense_200_ms"] = _timeit(lambda: dijkstra(dense, 0))
+
+    # Segment tree / Fenwick range-sum vs naive slice sum (n=100k)
+    from dsa.trees_adv import FenwickTree, SegmentTree
+
+    big_data = data(100_000)
+    seg = SegmentTree(big_data)
+    bit = FenwickTree(len(big_data))
+    for i, v in enumerate(big_data):
+        bit.add(i, v)
+    queries = [(rng.randint(0, 100_000 - 1000), 0) for _ in range(200)]
+    queries = [(a, a + rng.randint(0, 999)) for a, _ in queries]
+
+    def seg_queries():
+        return [seg.range_sum(a, b) for a, b in queries]
+
+    def bit_queries():
+        return [bit.range_sum(a, b) for a, b in queries]
+
+    def naive_queries():
+        return [sum(big_data[a : b + 1]) for a, b in queries]
+
+    assert seg_queries() == bit_queries() == naive_queries()
+    out["range_sum_200_queries_ms"] = {
+        "segment_tree": _timeit(seg_queries),
+        "fenwick": _timeit(bit_queries),
+        "naive_slice_sum": _timeit(naive_queries),
+    }
+
+    # KMP vs naive (pure-Python) substring search: worst case for naive
+    # is a long repetitive text with a near-match pattern that never matches.
+    from dsa.strings import kmp_search
+
+    haystack = "a" * 100_000
+    pattern = "aaab"
+
+    def naive_find_all(text, pat):
+        hits = []
+        for i in range(len(text) - len(pat) + 1):
+            if text[i : i + len(pat)] == pat:
+                hits.append(i)
+        return hits
+
+    assert kmp_search(haystack, pattern) == naive_find_all(haystack, pattern) == []
+    out["kmp_search_100k_nomatch_ms"] = _timeit(lambda: kmp_search(haystack, pattern))
+    out["naive_python_search_ms"] = _timeit(lambda: naive_find_all(haystack, pattern))
     print(json.dumps(out, indent=2))
     if args.json:
         with open(args.json, "w", encoding="utf-8") as f:

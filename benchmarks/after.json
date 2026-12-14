@@ -1,29 +1,36 @@
 {
   "sort_ms": {
     "bubble": {
-      "2000": 201.294,
-      "8000": 3283.732,
-      "growth_4x_n": 16.31
+      "2000": 192.265,
+      "8000": 3021.257,
+      "growth_4x_n": 15.71
     },
     "insertion": {
-      "2000": 76.949,
-      "8000": 1456.345,
-      "growth_4x_n": 18.93
+      "2000": 89.693,
+      "8000": 1319.411,
+      "growth_4x_n": 14.71
     },
     "merge": {
-      "2000": 3.378,
-      "8000": 17.109,
-      "growth_4x_n": 5.06
+      "2000": 3.291,
+      "8000": 17.13,
+      "growth_4x_n": 5.21
     },
     "quick": {
-      "2000": 3.516,
-      "8000": 10.015,
-      "growth_4x_n": 2.85
+      "2000": 2.487,
+      "8000": 10.123,
+      "growth_4x_n": 4.07
     }
   },
   "search_1m_ms": {
     "binary_last": 0.008,
-    "linear_last": 139.35
+    "linear_last": 188.342
   },
-  "dijkstra_dense_200_ms": 12.035
+  "dijkstra_dense_200_ms": 19.435,
+  "range_sum_200_queries_ms": {
+    "segment_tree": 0.335,
+    "fenwick": 0.391,
+    "naive_slice_sum": 0.976
+  },
+  "kmp_search_100k_nomatch_ms": 13.939,
+  "naive_python_search_ms": 10.552
 }

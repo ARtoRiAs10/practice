@@ -58,3 +58,54 @@ def two_sum(nums: Sequence[int], target: int) -> tuple[int, int]:
             return seen[need], j
         seen[x] = j
     raise ValueError(f"no pair sums to {target}")
+
+
+def longest_increasing_subsequence(nums: list[int]) -> int:
+    """LIS length in O(n log n) via patience sorting (bisect on tails)."""
+    import bisect
+
+    tails: list[int] = []
+    for x in nums:
+        i = bisect.bisect_left(tails, x)
+        if i == len(tails):
+            tails.append(x)
+        else:
+            tails[i] = x
+    return len(tails)
+
+
+def coin_change_min(coins: list[int], amount: int) -> int:
+    """Min coins for amount (unbounded), -1 if impossible. O(amount*coins).
+    Guaranteed-optimal counterpart to greedy.coin_change_greedy."""
+    if amount < 0:
+        raise ValueError("amount must be >= 0")
+    if any(c <= 0 for c in coins):
+        raise ValueError("denominations must be positive")
+    INF = amount + 1
+    dp = [0] + [INF] * amount
+    for a in range(1, amount + 1):
+        for c in coins:
+            if a >= c:
+                dp[a] = min(dp[a], dp[a - c] + 1)
+    return -1 if dp[amount] > amount else dp[amount]
+
+
+def edit_distance(a: str, b: str) -> int:
+    """Levenshtein distance. O(len(a)*len(b)) time, O(len(b)) space."""
+    if len(b) > len(a):
+        a, b = b, a
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, start=1):
+        cur = [i] + [0] * len(b)
+        for j, cb in enumerate(b, start=1):
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb))
+        prev = cur
+    return prev[len(b)]
+
+
+def house_robber(nums: list[int]) -> int:
+    """Max sum robbing no two adjacent houses. O(n)/O(1)."""
+    prev2 = prev1 = 0
+    for x in nums:
+        prev2, prev1 = prev1, max(prev1, prev2 + x)
+    return prev1

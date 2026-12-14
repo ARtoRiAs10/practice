@@ -19,6 +19,8 @@ dsa sort --algo quick 5,2,9,1,7      # → [1, 2, 5, 7, 9]
 dsa search 7 1,3,5,7,9               # → index=3 (linear=3)
 dsa fib 10                           # → 55
 dsa two-sum 9 2,7,11,15              # → (0, 1)
+dsa classify --tags dp,graphs        # → Dynamic programming… (CF 1400-2000)
+dsa classify --problem "shortest path in a weighted graph"  # → Dijkstra
 
 python -c "from dsa.graphs import dijkstra; print(dijkstra({'A': {'B': 1}}, 'A'))"
 ```
@@ -33,7 +35,17 @@ Playground (local): `pip install streamlit && streamlit run streamlit_app.py`
 | `dsa/searching.py` | linear, binary search | O(n) / O(log n) |
 | `dsa/structures.py` | Stack, Queue, LinkedList, BinarySearchTree (iterative), MinHeap | amortized O(1) core ops |
 | `dsa/graphs.py` | BFS, DFS (iterative), Dijkstra, shortest path | O(V+E) / O((V+E) log V) |
-| `dsa/dp.py` | fibonacci, 0/1 knapsack, LCS, two-sum | O(n) / O(n·C) / O(n·m) / O(n) |
+| `dsa/dp.py` | fibonacci, 0/1 knapsack, LCS, two-sum, LIS, coin change, edit distance, house robber | O(n) / O(n·C) / O(n·m) / O(n) / O(n log n) |
+| `dsa/strings.py` | KMP prefix function/search, rolling hash, longest palindrome, anagram grouping, brackets | O(n+m) / O(n+m) / O(n²) |
+| `dsa/maths.py` | gcd/extended gcd, sieve, factorisation, modpow, binomial, divisors | O(log) / O(n log log n) |
+| `dsa/bits.py` | single/missing number (XOR), power-of-two, bit subsets, swap bits | O(n) / O(1) |
+| `dsa/greedy.py` | activity selection, merge intervals, fractional knapsack, greedy coins | O(n log n) |
+| `dsa/backtracking.py` | subsets, permutations, N-Queens | O(2^n · n) / O(n!) |
+| `dsa/two_pointers.py` | pair/3-sum, container water, min window, rain trap, sliding-window max | O(n)–O(n²) |
+| `dsa/trees_adv.py` | Segment tree, Fenwick tree, Trie, DSU | O(log n) ops |
+| `dsa/graphs_adv.py` | topo sort (Kahn), Kruskal, Prim, bipartite check, components | O((V+E) log V) |
+| `dsa/trace.py` | **Step-by-step execution traces** for sorts/search/graphs/DP | generators yielding snapshots |
+| `dsa/classifier.py` | **Problem classifier**: CF tags / statement → technique + CF rating band | rule-based advisor |
 | `dsa/cli.py` | `dsa` command-line interface (exit codes 0/1/2) | — |
 
 Every function validates its inputs with clear errors (`ValueError`/
@@ -45,7 +57,7 @@ Python builtins and brute-force references.
 
 ```bash
 pip install -r requirements-dev.txt
-ruff check . && python -m pytest -q --cov=dsa     # 82 tests, BDD + TDD
+ruff check . && python -m pytest -q --cov=dsa     # 124 tests, BDD + TDD
 python benchmarks/bench.py                        # empirical complexity
 python -m build && twine check dist/*             # packaging verified
 ```
@@ -57,7 +69,7 @@ Full method/caveats: [BENCHMARKS.md](BENCHMARKS.md) (raw: `benchmarks/after.json
 | Metric | Before (empty repo) | After | Improvement |
 |---|---|---|---|
 | Algorithms implemented | 0 | **17** (4 sorts, 2 searches, 5 structures, 4 graph, 4 DP — counted in modules) | new |
-| Tests | 0 | **82 passed** (96.7% coverage) | new |
+| Tests | 0 | **124 passed** (95.5% coverage) | new |
 | Bubble sort growth (4× n) | n/a | **16.4×** (empirical O(n²) ✓) | measured |
 | Quick sort growth (4× n) | n/a | **4.7×** (empirical O(n log n) ✓) | measured |
 | Search in 1M elements | n/a | binary **0.008 ms** vs linear 143 ms | measured |
@@ -73,6 +85,32 @@ Full method/caveats: [BENCHMARKS.md](BENCHMARKS.md) (raw: `benchmarks/after.json
 | Complexity claims unverifiable | Growth ratios measured (16× quadratic vs ~5× n·log n; binary vs linear at 1M) | `benchmarks/bench.py` with seeded data and repeat timing |
 | No installable artifact | PyPI-ready wheel/sdist, `dsa` console script | setuptools packaging in `pyproject.toml`, clean-venv install + CLI verification |
 | No deployment path | Free Streamlit Cloud playground (+ local Docker-free run) | `streamlit_app.py` over the library, root `requirements.txt` for the cloud builder |
+
+## 🎯 Classifier (new)
+
+Tell it a problem's Codeforces tags and/or statement, get the canonical
+technique, alternatives, expected CF rating band, and the module to study:
+
+```bash
+dsa classify --tags segment-tree,data-structures   # (use: --tags "data structures")
+dsa classify --problem "many range sum queries with point updates"
+# → Segment tree / Fenwick tree … CF 1600-2000 … dsa.trees_adv
+```
+
+Rule-based (tag map + ordered text signals), deterministic, tested
+(`tests/test_classifier.py`). Bands map techniques to CF difficulty:
+implementation/brute-force 800–1400 → sorting/searching 1100–1500 →
+greedy/two-pointers 1200–1700 → graphs/DP 1400–2000 → segment tree/strings/
+bitmask-DP 1600–2000+. Also available as the **🎯 Classifier tab** in the
+Streamlit playground.
+
+## ▶ Step-by-step traces (new)
+
+Every major algorithm has a `trace_*` generator in `dsa/trace.py` yielding
+`(description, snapshot)` per step — the playground's **▶ Step-by-step** tab
+renders them with a slider (sort bars evolving, binary-search lo/mid/hi,
+Dijkstra distances filling in, knapsack DP rows). Final snapshots are
+test-verified equal to the plain algorithms' outputs.
 
 ## Deployment
 

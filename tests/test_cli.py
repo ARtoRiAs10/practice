@@ -28,3 +28,14 @@ def test_cli_two_sum_and_failure(capsys):
 def test_cli_rejects_garbage_numbers(capsys):
     with pytest.raises(SystemExit):
         main(["sort", "1,two,3"])
+
+
+def test_cli_classify_by_tags(capsys):
+    assert main(["classify", "--tags", "dp,graphs"]) == 0
+    out = capsys.readouterr().out
+    assert "Dynamic programming" in out and "1400-2000" in out
+
+
+def test_cli_classify_by_problem(capsys):
+    assert main(["classify", "--problem", "find the shortest path in a weighted graph"]) == 0
+    assert "Dijkstra" in capsys.readouterr().out
