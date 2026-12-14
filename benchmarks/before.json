@@ -1,0 +1,5 @@
+{
+  "note": "Pre-upgrade baseline: repository contained only a LICENSE file (commit f7799e0). No code, tests, or algorithms existed to benchmark.",
+  "code_files": 0,
+  "tests": 0
+}
