@@ -6,4 +6,4 @@ ruff>=0.17.7
 bandit>=1.9.4
 pip-audit>=2.10.1
 build>=1.2.0
-twine>=6.0.0
+twine>=7.0.0
